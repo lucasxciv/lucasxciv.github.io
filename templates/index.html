@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block body %}
+    <div class="prompt">~ $ whoami</div>
+    <h1 class="display">{{ config.extra.author }}</h1>
+    <p class="tagline">Software developer since <span class="numeral">MMXIII</span>.</p>
+
+    <nav class="link-row" aria-label="Profiles">
+        <a class="link" href="/about/">about →</a>
+        <a class="link" href="{{ config.extra.social.github }}" rel="me noopener" target="_blank">github →</a>
+        <a class="link" href="{{ config.extra.social.nostr }}" rel="me noopener" target="_blank">nostr →</a>
+        <a class="link" href="{{ config.extra.social.linkedin }}" rel="me noopener" target="_blank">linkedin →</a>
+    </nav>
+
+    <div class="prompt prompt--spaced">~ $ cat pgp.txt</div>
+    <div><a class="link fingerprint" href="/pgp.txt" title="PGP public key">{{ config.extra.pgp_key_id }}</a></div>
+
+    <h2 class="prompt prompt--section">~ $ ls -t blog/</h2>
+
+    {#- Posts are numbered from the oldest (I) to the newest, also across pages. -#}
+    {% set first_number = section.pages | length - (paginator.current_index - 1) * paginator.paginate_by %}
+    <ul class="post-list">
+        {%- for post in paginator.pages %}
+            {%- set n = first_number - loop.index0 %}
+            {% include "partials/post-item.html" %}
+        {%- endfor %}
+    </ul>
+
+    {% if paginator.number_pagers > 1 %}
+        <nav class="pager" aria-label="Pages">
+            <span>{% if paginator.previous %}<a class="link" href="{{ paginator.previous }}">← newer</a>{% endif %}</span>
+            <span>page {% set n = paginator.current_index %}{% include "partials/roman.html" %} of {% set n = paginator.number_pagers %}{% include "partials/roman.html" %}</span>
+            <span>{% if paginator.next %}<a class="link" href="{{ paginator.next }}">older →</a>{% endif %}</span>
+        </nav>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,6 @@
+{#- Components can be used in templates and in Markdown content without importing them. -#}
+
+{#- In-text reference marker: {{ <ref n={1} /> }} points at the first entry of the post's [[extra.references]]. -#}
+{% component ref(n) -%}
+<sup class="ref"><a href="#ref-{{ n }}">[{{ n }}]</a></sup>
+{%- endcomponent ref %}

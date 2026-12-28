@@ -1,6 +1,19 @@
 [build]
-command = "npm run prod"
-publish = "build_production"
+command = "zola build"
+publish = "public"
+
+[build.environment]
+ZOLA_VERSION = "0.23.6"
+
+# Deploy previews are built with their own URL instead of the production one.
+[context.deploy-preview]
+command = "zola build --base-url $DEPLOY_PRIME_URL"
+
+# The feed used to live at /blog/feed.atom. Keep serving it there for existing subscribers.
+[[redirects]]
+  from = "/blog/feed.atom"
+  to = "/blog/atom.xml"
+  status = 200
 
 [[headers]]
   for = "/*"

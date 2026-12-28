@@ -1,6 +1,10 @@
+/public/
+
+# Leftovers of the old Jigsaw and Tailwind setup
 /build_*/
 /node_modules/
-/source/assets/build/
+/source/
 /vendor/
+
 .DS_Store
 .idea

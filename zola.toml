@@ -1,0 +1,46 @@
+# Zola configuration: https://www.getzola.org/documentation/getting-started/configuration/
+base_url = "https://whoami.lucasxciv.dev"
+title = "@lucasxciv"
+description = "@lucasxciv | Lucas de Oliveira personal website."
+default_language = "en"
+
+# Leave /page/1/ and the other pagination pages out of the sitemap
+exclude_paginated_pages_in_sitemap = "all"
+
+# The Atom feed is generated for the blog section only (see content/blog/_index.md)
+# and rendered with templates/atom.xml. netlify.toml keeps the old
+# /blog/feed.atom address working.
+feed_filenames = ["atom.xml"]
+
+# Categories are only used to group posts. Their pages are regular pages in
+# content/blog/categories/, so Zola does not render the taxonomy itself.
+taxonomies = [
+    { name = "categories", render = false },
+]
+
+[markdown.highlighting]
+theme = "solarized-light"
+error_on_missing_language = true
+# Colours come from static/assets/css/main.css instead of inline styles,
+# and the language and file name are exposed on the <pre> for the label.
+style = "class"
+data_attr_position = "pre"
+
+[slugify]
+# Keep the date in post URLs: /blog/2016-01-26-iniciando-com-php-7/
+paths_keep_dates = true
+
+[extra]
+author = "Lucas de Oliveira"
+# Shown on posts that do not set their own author
+post_author = "de Oliveira, Lucas"
+email = "mail@lucasxciv.dev"
+# Key ID (the last 16 characters of the fingerprint) of the PGP key in static/pgp.txt
+pgp_key_id = "FEDC EA26 02E3 BB1D"
+
+[extra.social]
+linkedin = "https://www.linkedin.com/in/lucasxciv"
+github = "https://github.com/lucasxciv"
+twitter = "https://x.com/lucasxciv"
+nostr = "https://nostr.lucasxciv.dev"
+stackoverflow = "https://stackoverflow.com/users/7435669/lucasxciv"

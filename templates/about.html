@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block body %}
+    <div class="prompt">~ $ cat about.txt</div>
+    <h1 class="display display--spaced">About me</h1>
+
+    <div class="prose prose--about">
+        <figure class="arch">
+            <img src="/assets/img/about-me.png" width="256" height="413" alt="{{ config.extra.author }} speaking into a microphone at a talk">
+        </figure>
+
+        {{ section.content | safe }}
+    </div>
+
+    <h2 class="prompt prompt--section prompt--tight">~ $ cat contact.txt</h2>
+    <nav class="link-row link-row--wide" aria-label="Contact">
+        <a class="link" href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a>
+        <a class="link" href="{{ config.extra.social.github }}" rel="me noopener" target="_blank">github</a>
+        <a class="link" href="{{ config.extra.social.linkedin }}" rel="me noopener" target="_blank">linkedin</a>
+        <a class="link" href="{{ config.extra.social.twitter }}" rel="me noopener" target="_blank">x</a>
+        <a class="link" href="{{ config.extra.social.nostr }}" rel="me noopener" target="_blank">nostr</a>
+        <a class="link" href="{{ config.extra.social.stackoverflow }}" rel="me noopener" target="_blank">stack overflow</a>
+        <a class="link" href="/pgp.txt">pgp.txt</a>
+    </nav>
+{% endblock %}

@@ -1,0 +1,12 @@
+{#- One row of a post list. Expects `post` and `n`, the post's position counted from the oldest one. -#}
+<li class="post-item">
+    <div class="post-item__numeral" aria-hidden="true">{% include "partials/roman.html" %}</div>
+    <div class="post-item__body">
+        <a class="post-item__title" href="{{ post.permalink }}">{{ post.title }}</a>
+        <p class="post-item__excerpt">{{ post.extra.excerpt | safe }}</p>
+        <div class="post-item__meta">
+            <time datetime="{{ post.date | date(format="%Y-%m-%d") }}">{{ post.date | date(format="%Y-%m-%d") }}</time>
+            {%- for category in post.taxonomies.categories or [] %} · <a href="/blog/categories/{{ category }}/">{{ category }}</a>{% endfor %}
+        </div>
+    </div>
+</li>

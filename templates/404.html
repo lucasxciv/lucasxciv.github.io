@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block body %}
+    <div class="prompt">~ $ cat 404.txt</div>
+    <h1 class="display">Page not found</h1>
+    <p class="tagline">Error <span class="numeral">CDIV</span>: no such file or directory.</p>
+
+    <div class="back"><a class="link" href="/" title="{{ config.title }} Blog">← all posts</a></div>
+{% endblock %}

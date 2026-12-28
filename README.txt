@@ -1,0 +1,27 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+lucasxciv.dev
+=============
+
+This is my personal website.
+
+My username on most social media (X, GitHub, LinkedIn) is @lucasxciv.
+
+PGP: 3E4E 4C28 526E D2C7 BAE9  5E87 FEDC EA26 02E3 BB1D
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEPk5MKFJu0se66V6H/tzqJgLjux0FAmsyrtkACgkQ/tzqJgLj
+ux3rTQ/9G6O+3jqsYswtNLkwtmsExFp2QSPYqUZ7PTAAcPE7+4xDsg6tOggMqD4B
+rbWeiJ3kU7MGgvOVoRRZl2BMXd8ibs4R2KXuek5XyisEXgavQkJ4BhQeVEQ9pqM4
+FwPIQLob0w9cifILWVOPUcXpR0iFoOT9eRfQx/0Iwaa9Lhv8ZjDvbVONYK+EX/Yx
+3BeTFm4AkG+tgSsylw0Jj3rMsrSWE0XJzYuQkWDalZBkBkKLTlHKcPjS39QnNstW
+UqWMg3tFIjEakDNe9FyswWVLLO/hlNSUg7+H0H2/CPbDj1cXxU7/6cS3t0sS7AsZ
+91B/V0ZXevZ8f9a/Bb+zlIyzf1iB2HvBXqFPnIq4uv7xWYxQqcK29q7sOasby3h/
+ws6xZ8lzPoMmXLz4mUVdEC+13UxuVUCoJwgqWPsWVIXKarkvPyWrlhmyjp8PfSRT
+0eud1pi1dZ7FKswiLwR3ho9FUPMUF//SY/BbOJnK2f/ofi4Hn4QMGmay3iH8AYJG
+tQvbIQVKP+1zFU5QSrydUhk8yGMND4wzleJA2t9Pmo+hnxrwi+zTFsece1p2Qz/O
+fDpWpHFOM4FX2qVtrTT7bHLv7u67QprwVKZF/OyKi8ULNRURkaKzXJV+h88JKTKS
+qOFDQURh0xITTCKVcn+sw7YWaSzurIOnZotjqoAAdVMVez9WSg0=
+=gYkh
+-----END PGP SIGNATURE-----

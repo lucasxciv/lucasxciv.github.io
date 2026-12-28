@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block og_type %}article{% endblock %}
+
+{% block body %}
+    <article>
+        <div class="post-meta">
+            <time datetime="{{ page.date | date(format="%Y-%m-%d") }}">{{ page.date | date(format="%Y-%m-%d") }}</time>
+            <span class="post-meta__tags">
+                {%- for category in page.taxonomies.categories or [] %}{% if not loop.first %} · {% endif %}<a href="/blog/categories/{{ category }}/" title="View posts in {{ category }}">{{ category }}</a>{% endfor -%}
+            </span>
+        </div>
+
+        <h1 class="post-title">{{ page.title }}</h1>
+
+        {% if page.extra.excerpt %}
+            <p class="lede">{{ page.extra.excerpt | safe }}</p>
+        {% endif %}
+
+        {% if page.extra.cover_image %}
+            <img class="cover" src="{{ page.extra.cover_image }}" alt="{{ page.title }} cover image">
+        {% endif %}
+
+        {% if page.toc | length > 1 %}
+            <nav class="toc" aria-labelledby="toc-title">
+                <div class="label" id="toc-title">Contents</div>
+                <ol>
+                    {%- for heading in page.toc %}
+                    <li><a href="{{ heading.permalink }}">{{ heading.title }}</a></li>
+                    {%- endfor %}
+                </ol>
+            </nav>
+        {% endif %}
+
+        <div class="prose prose--post">
+            {{ page.content | safe }}
+        </div>
+
+        {# Seven marks: 94 (XCIV) in binary, 1011110. #}
+        <div class="marks" role="separator" aria-hidden="true"><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+
+        {# References come from the post's front matter: [[extra.references]] #}
+        {% if page.extra.references %}
+            <section class="references" aria-labelledby="references-title">
+                <h2 class="label" id="references-title">References</h2>
+                <ol>
+                    {%- for ref in page.extra.references %}
+                    <li id="ref-{{ loop.index }}">
+                        <span class="references__number">[{{ loop.index }}]</span>
+                        <span class="references__entry">
+                            {%- if ref.author %}{{ ref.author }}{% endif %}
+                            {%- if ref.title %}{% if ref.author %}, {% endif %}“{{ ref.title }}{% if ref.source or ref.year %},{% else %}.{% endif %}”{% endif %}
+                            {%- if ref.source %}{% if ref.author or ref.title %} {% endif %}<i>{{ ref.source }}</i>{% endif %}
+                            {%- if ref.year %}{% if ref.source %},{% endif %} {{ ref.year }}{% endif %}
+                            {%- if ref.source or ref.year or not ref.title %}.{% endif %}
+                            <br><a href="{{ ref.url }}">{{ ref.url }}</a>
+                        </span>
+                    </li>
+                    {%- endfor %}
+                </ol>
+            </section>
+        {% endif %}
+
+        <div class="back"><a class="link" href="/">← all posts</a></div>
+    </article>
+
+    <div class="comments">
+        <script src="https://giscus.app/client.js"
+                data-repo="lucasxciv/lucasxciv.github.io"
+                data-repo-id="MDEwOlJlcG9zaXRvcnk0NzYxOTYwMw=="
+                data-category="Comments"
+                data-category-id="DIC_kwDOAtaeE84CjAD7"
+                data-mapping="pathname"
+                data-strict="0"
+                data-reactions-enabled="1"
+                data-emit-metadata="0"
+                data-input-position="bottom"
+                data-theme="noborder_light"
+                data-lang="en"
+                crossorigin="anonymous"
+                async>
+        </script>
+    </div>
+{% endblock %}

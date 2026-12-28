@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block body %}
+    <div class="prompt">~ $ ls -t blog/categories/{{ page.slug }}/</div>
+    <h1 class="display">{{ page.title }}</h1>
+    <div class="tagline">{{ page.content | safe }}</div>
+
+    {# The file name of the category page is the name used in the posts' front matter. #}
+    {% set term = get_taxonomy_term(kind="categories", term=page.slug) %}
+    {% set total = term.pages | length %}
+    <ul class="post-list post-list--spaced">
+        {%- for post in term.pages %}
+            {%- set n = total - loop.index0 %}
+            {% include "partials/post-item.html" %}
+        {%- endfor %}
+    </ul>
+
+    <div class="back"><a class="link" href="/">← all posts</a></div>
+{% endblock %}

@@ -1,0 +1,66 @@
+{#- Title and description come from the current page or section, when there is one. -#}
+{%- set page_title = page?.title or section?.title or "" -%}
+{%- set full_title = page_title ~ " | " ~ config.title if page_title else config.title -%}
+{%- set description = page?.description or section?.description or config.description -%}
+{%- set path = current_path or "" -%}
+{%- set in_about = path[:6] == "/about" -%}
+<!DOCTYPE html>
+<html lang="{{ config.default_language }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="{{ description }}">
+
+        <meta property="og:title" content="{{ full_title }}"/>
+        <meta property="og:type" content="{% block og_type %}website{% endblock %}" />
+        <meta property="og:url" content="{{ current_url or config.base_url }}"/>
+        <meta property="og:description" content="{{ description }}" />
+
+        <title>{{ full_title }}</title>
+
+        <link rel="home" href="{{ config.base_url }}">
+        <link rel="icon" href="/assets/img/logo.jpeg">
+        <link href="/blog/atom.xml" type="application/atom+xml" rel="alternate" title="{{ config.title }} Atom Feed">
+
+        {% if config.mode == "build" -%}
+            <!-- Google tag (gtag.js) -->
+            <script async src="https://www.googletagmanager.com/gtag/js?id=G-2JGS6Q7QNZ"></script>
+            <script>
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+
+                gtag('config', 'G-KBL7BHJWSF');
+            </script>
+        {%- endif %}
+
+        <link rel="preload" href="/assets/fonts/gentium-plus-regular.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="stylesheet" href="{{ get_url(path="assets/css/main.css", cachebust=true) }}">
+    </head>
+
+    <body>
+        <header class="site-header" role="banner">
+            <div class="wrap site-header__inner">
+                <a class="brand" href="/" title="{{ config.extra.author }}"><span class="brand__cross" aria-hidden="true">♰</span>lucas<span class="accent">xciv_</span></a>
+
+                <nav class="site-nav" aria-label="Main">
+                    <a href="/"{% if not in_about %} aria-current="page"{% endif %}>blog</a>
+                    <a href="/about/"{% if in_about %} aria-current="page"{% endif %}>about</a>
+                    <a href="/blog/atom.xml">rss</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="wrap" role="main">
+            {% block body %}{% endblock %}
+        </main>
+
+        <footer class="site-footer" role="contentinfo">
+            <div class="wrap site-footer__inner">
+                {% set n = now() | date(format="%Y") | int -%}
+                <span>&copy; MMXV–{% include "partials/roman.html" %} <a href="https://lucasxciv.dev">lucasxciv.dev</a></span>
+                <a class="link" href="/pgp.txt">pgp.txt</a>
+            </div>
+        </footer>
+    </body>
+</html>

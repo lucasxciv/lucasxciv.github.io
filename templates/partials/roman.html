@@ -1,0 +1,6 @@
+{#- Prints `n`, a whole number from 1 to 3999, as a Roman numeral. -#}
+{%- set roman_thousands = ["", "M", "MM", "MMM"] -%}
+{%- set roman_hundreds = ["", "C", "CC", "CCC", "CD", "D", "DC", "DCC", "DCCC", "CM"] -%}
+{%- set roman_tens = ["", "X", "XX", "XXX", "XL", "L", "LX", "LXX", "LXXX", "XC"] -%}
+{%- set roman_ones = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"] -%}
+{{- roman_thousands[(n - n % 1000) // 1000] }}{{ roman_hundreds[(n % 1000 - n % 100) // 100] }}{{ roman_tens[(n % 100 - n % 10) // 10] }}{{ roman_ones[n % 10] -}}

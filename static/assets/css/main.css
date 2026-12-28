@@ -1,0 +1,771 @@
+/* lucasxciv.dev — Solarized Light, Gentium Plus for reading, JetBrains Mono for the chrome. */
+
+@font-face {
+    font-family: "Gentium Plus";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("/assets/fonts/gentium-plus-regular.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Gentium Plus";
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url("/assets/fonts/gentium-plus-italic.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Gentium Plus";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("/assets/fonts/gentium-plus-bold.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "JetBrains Mono";
+    font-style: normal;
+    font-weight: 400 600;
+    font-display: swap;
+    src: url("/assets/fonts/jetbrains-mono.woff2") format("woff2");
+}
+
+:root {
+    --paper: #fdf6e3;
+    --panel: #eee8d5;
+    --line: #e0d8be;
+    --ink: #073642;
+    --body: #586e75;
+    --body-on-panel: #4a5f66;
+    --accent: #5f6d00;
+
+    --serif: "Gentium Plus", Georgia, serif;
+    --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 24px;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--body);
+    font-family: var(--serif);
+    font-size: 21px;
+    line-height: 1.65;
+}
+
+a {
+    color: var(--ink);
+    text-decoration-color: var(--accent);
+    text-underline-offset: 4px;
+}
+
+a:hover {
+    color: var(--body);
+}
+
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+.wrap {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+main.wrap {
+    padding-top: 44px;
+}
+
+.accent {
+    color: var(--accent);
+}
+
+/* Header and footer */
+
+.site-header {
+    border-bottom: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 15px;
+}
+
+.site-header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0 24px;
+    padding-top: 14px;
+    padding-bottom: 8px;
+}
+
+.brand {
+    padding: 10px 0;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.brand:hover {
+    color: var(--ink);
+}
+
+.brand__cross {
+    margin-right: 10px;
+    font-weight: 400;
+    color: var(--accent);
+}
+
+.site-nav {
+    display: flex;
+    gap: 22px;
+}
+
+.site-nav a {
+    padding: 10px 0;
+    color: var(--body);
+    text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current] {
+    color: var(--ink);
+}
+
+.site-footer {
+    margin-top: 56px;
+    border-top: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 13px;
+}
+
+.site-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 24px;
+    padding-top: 22px;
+    padding-bottom: 40px;
+}
+
+.site-footer span a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Small pieces shared by every page */
+
+.prompt {
+    font-family: var(--mono);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.prompt--spaced {
+    margin-top: 28px;
+}
+
+.prompt--section {
+    margin: 44px 0 10px;
+    font-weight: 400;
+}
+
+.prompt--tight {
+    margin-bottom: 6px;
+}
+
+.display {
+    margin: 6px 0 10px;
+    font-size: clamp(34px, 6vw, 46px);
+    line-height: 1.12;
+    font-weight: 400;
+    font-variant: small-caps;
+    letter-spacing: 0.03em;
+    color: var(--ink);
+}
+
+.display--spaced {
+    margin-bottom: 22px;
+}
+
+.tagline {
+    margin: 0 0 14px;
+    font-style: italic;
+}
+
+.tagline p {
+    margin: 0;
+}
+
+.numeral {
+    font-style: normal;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+}
+
+.label {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.link-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    font-family: var(--mono);
+    font-size: 14px;
+}
+
+.link-row--wide {
+    gap: 0 20px;
+}
+
+.link-row a {
+    padding: 8px 0;
+}
+
+.fingerprint {
+    display: inline-block;
+    line-height: 1.7;
+    padding: 6px 0;
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.02em;
+}
+
+
+.back {
+    margin-top: 44px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 14px;
+}
+
+.back a {
+    display: inline-block;
+    padding: 8px 0;
+}
+
+/* Post lists */
+
+.post-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.post-list--spaced {
+    margin-top: 34px;
+}
+
+.post-list + .back {
+    border-top: 0;
+    margin-top: 14px;
+}
+
+.post-item {
+    display: flex;
+    gap: 0 22px;
+    padding: 18px 0;
+    border-top: 1px solid var(--line);
+}
+
+.post-item__numeral {
+    flex: 0 0 40px;
+    line-height: 1.5;
+    text-align: right;
+    color: var(--accent);
+}
+
+.post-item__body {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.post-item__title {
+    font-size: 24px;
+    line-height: 1.25;
+    text-decoration: none;
+}
+
+.post-item__title:hover {
+    text-decoration: underline;
+}
+
+.post-item__excerpt {
+    margin: 6px 0 8px;
+    font-size: 18px;
+    line-height: 1.55;
+}
+
+.post-item__meta,
+.post-meta {
+    font-family: var(--mono);
+    font-size: 13px;
+}
+
+.post-item__meta a,
+.post-meta a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.post-item__meta a:hover,
+.post-meta a:hover {
+    text-decoration: underline;
+}
+
+.pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 18px;
+    font-family: var(--mono);
+    font-size: 14px;
+}
+
+/* Post page */
+
+.post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    font-size: 14px;
+}
+
+.post-meta__tags {
+    color: var(--accent);
+}
+
+.post-title {
+    margin: 10px 0 14px;
+    font-size: clamp(32px, 6vw, 44px);
+    line-height: 1.14;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    overflow-wrap: break-word;
+}
+
+.lede {
+    margin: 0 0 26px;
+    font-style: italic;
+}
+
+.cover {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 0 26px;
+}
+
+.toc {
+    margin-bottom: 26px;
+    padding: 14px 20px;
+    border-radius: 4px;
+    background: var(--panel);
+    color: var(--body-on-panel);
+}
+
+.toc ol {
+    margin: 4px 0 0;
+    padding-left: 22px;
+    font-size: 18px;
+}
+
+.toc li {
+    margin: 2px 0;
+}
+
+.toc a {
+    display: block;
+    padding: 6px 0;
+    text-decoration: none;
+}
+
+.toc a:hover {
+    text-decoration: underline;
+}
+
+/* Running text: posts and the About page */
+
+.prose > :first-child {
+    margin-top: 0;
+}
+
+.prose p,
+.prose ul,
+.prose ol {
+    margin: 20px 0 0;
+}
+
+/* A post's first paragraph opens with a drop cap. Elsewhere, wrap the letter in <span class="dropcap">. */
+.prose--post > p:first-of-type::first-letter,
+.dropcap {
+    float: left;
+    margin: 6px 10px 0 0;
+    font-size: 84px;
+    line-height: 0.82;
+    color: var(--accent);
+}
+
+.prose h2,
+.prose h3,
+.prose h4 {
+    font-weight: 400;
+    color: var(--ink);
+    overflow-wrap: break-word;
+}
+
+.prose h2 {
+    margin: 44px 0 14px;
+    font-size: 30px;
+    line-height: 1.2;
+}
+
+.prose h3 {
+    margin: 36px 0 12px;
+    font-size: 25px;
+    line-height: 1.25;
+}
+
+.prose h4 {
+    margin: 30px 0 10px;
+    font-size: 21px;
+    line-height: 1.3;
+    font-style: italic;
+}
+
+.prose h2 + p,
+.prose h3 + p,
+.prose h4 + p {
+    margin-top: 0;
+}
+
+.prose ul,
+.prose ol {
+    padding-left: 26px;
+}
+
+.prose li {
+    margin: 6px 0;
+}
+
+.prose li::marker {
+    color: var(--accent);
+}
+
+.prose b,
+.prose strong {
+    color: var(--ink);
+}
+
+.prose blockquote {
+    margin: 26px 0;
+    padding: 2px 0 2px 20px;
+    border-left: 2px solid var(--line);
+    font-style: italic;
+    color: var(--ink);
+}
+
+.prose blockquote p:first-child {
+    margin-top: 0;
+}
+
+.prose img,
+.prose iframe {
+    max-width: 100%;
+}
+
+.prose img {
+    height: auto;
+}
+
+.prose iframe {
+    display: block;
+    margin-top: 20px;
+    border: 0;
+}
+
+.prose hr {
+    margin: 36px 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+}
+
+.prose table {
+    width: 100%;
+    margin-top: 24px;
+    border-collapse: collapse;
+    font-size: 18px;
+}
+
+.prose th,
+.prose td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+}
+
+.prose th {
+    color: var(--ink);
+}
+
+/* Code */
+
+code {
+    font-family: var(--mono);
+    font-size: 0.8em;
+    font-variant-ligatures: none;
+}
+
+.prose :not(pre) > code {
+    padding: 1px 5px;
+    border-radius: 3px;
+    background: var(--panel);
+    color: var(--ink);
+    overflow-wrap: break-word;
+}
+
+.prose pre {
+    position: relative;
+    margin: 28px 0;
+    padding: 20px 22px;
+    border-radius: 4px;
+    background: var(--panel);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* The code scrolls sideways inside the panel; the label above it stays put. */
+.prose pre code {
+    display: block;
+    overflow-x: auto;
+    font-size: inherit;
+}
+
+/* Label: file name on the left (```php,name=Product.php), language on the right. */
+.prose pre[data-lang] {
+    padding-top: 10px;
+}
+
+.prose pre[data-lang]::before,
+.prose pre[data-lang]::after {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 20px;
+    letter-spacing: 0.08em;
+}
+
+.prose pre[data-lang]::before {
+    content: attr(data-name);
+    display: block;
+    min-height: 20px;
+    margin-bottom: 8px;
+    padding-right: 5em;
+    color: var(--body-on-panel);
+    overflow-wrap: anywhere;
+}
+
+.prose pre[data-lang]::after {
+    content: attr(data-lang);
+    position: absolute;
+    top: 10px;
+    right: 22px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+/* Blank lines keep their height inside highlighted code */
+.giallo-l {
+    display: inline-block;
+    min-height: 1lh;
+    width: 100%;
+    vertical-align: top;
+}
+
+/* Syntax colours. The highlighter numbers the colours of its Solarized Light theme
+   (z-1 … z-10); they are reduced here to ink, the accent, muted comments and one warm
+   colour for strings and numbers. */
+.z-code {
+    color: var(--ink);
+}
+
+.z-5,
+.z-3.z-b {
+    color: var(--accent);
+}
+
+.z-6 {
+    color: #6b7d82;
+}
+
+.z-2,
+.z-9 {
+    color: #b0400f;
+}
+
+.z-i {
+    font-style: italic;
+}
+
+.z-hl {
+    background-color: var(--line);
+}
+
+/* In-text reference markers and the reference list */
+
+.ref {
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 0;
+}
+
+.ref a {
+    padding: 0 1px;
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.ref a:hover {
+    text-decoration: underline;
+}
+
+.marks {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 44px;
+}
+
+.marks i {
+    width: 8px;
+    height: 8px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+}
+
+.marks .on {
+    background: var(--accent);
+}
+
+.references {
+    margin-top: 44px;
+}
+
+.references ol {
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 0;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.references li {
+    display: flex;
+    gap: 0 12px;
+    padding: 7px 0;
+}
+
+.references li:target .references__number {
+    font-weight: 600;
+}
+
+.references__number {
+    flex: 0 0 30px;
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--accent);
+}
+
+.references__entry {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.references__entry a {
+    font-family: var(--mono);
+    font-size: 13px;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+}
+
+.comments {
+    margin-top: 28px;
+}
+
+/* About page: the photo sits in an arch beside the first paragraph */
+
+.arch {
+    float: right;
+    margin: 4px 0 14px 28px;
+    padding: 8px;
+    border: 1px solid var(--accent);
+    border-radius: 120px 120px 0 0;
+    line-height: 0;
+}
+
+.arch img {
+    display: block;
+    width: 200px;
+    height: auto;
+    border-radius: 112px 112px 0 0;
+}
+
+.prose--about > .arch {
+    margin-top: 4px;
+}
+
+.prose--about > .arch + p {
+    margin-top: 0;
+}
+
+@media (max-width: 560px) {
+    .arch {
+        float: none;
+        width: -moz-fit-content;
+        width: fit-content;
+        margin: 0 0 20px;
+    }
+
+    .post-item {
+        gap: 0 14px;
+    }
+
+    .post-item__numeral {
+        flex-basis: 34px;
+    }
+
+    .prose pre {
+        padding: 16px;
+        font-size: 13px;
+    }
+
+    .prose pre[data-lang]::after {
+        right: 16px;
+    }
+}
